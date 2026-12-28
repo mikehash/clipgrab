@@ -13,7 +13,7 @@ QMAKE="${QMAKE:-/opt/homebrew/opt/qt/bin/qmake}"
 
 if [[ ! -x "$QMAKE" ]]; then
   echo "==> qmake not found at $QMAKE"
-  echo "    Install Qt first:  brew install qt qtwebengine qt5compat ffmpeg"
+  echo "    Install Qt first:  brew install qt qtwebengine qt5compat"
   exit 1
 fi
 

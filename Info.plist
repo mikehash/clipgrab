@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>BuildMachineOSBuild</key>
-	<string>10K549</string>
+	<string>23F79</string>
 	<key>CFBundleExecutable</key>
 	<string>ClipGrab</string>
 	<key>CFBundleGetInfoString</key>
@@ -20,7 +20,9 @@
 	<string>ClipGrab</string>
 	<key>NSHighResolutionCapable</key>
 	<string>True</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.9.6</string>
 	<key>CFBundleVersion</key>
-	<string>3.4.2</string>
+	<string>3.9.6</string>
 </dict>
 </plist>
