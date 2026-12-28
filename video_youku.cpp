@@ -1,3 +1,4 @@
+#include <QtCore5Compat/QRegExp>
 #include "video_youku.h"
 
 video_youku::video_youku()

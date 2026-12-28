@@ -11,7 +11,8 @@ QT += core \
 QT += gui
 QT += network
 QT += xml
-QT += webenginewidgets
+QT += webenginewidgets \
+    core5compat
 
 # Input
 HEADERS += converter.h \

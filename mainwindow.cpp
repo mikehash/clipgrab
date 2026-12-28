@@ -1,3 +1,4 @@
+#include <QtCore5Compat/QRegExp>
 /*
     ClipGrab³
     Copyright (C) The ClipGrab Project
@@ -312,7 +313,7 @@ void MainWindow::targetFileSelected(video* video, QString target)
 
     if (cg->settings.value("saveLastPath", true).toBool() == true) {
         QString targetDir = target;
-        targetDir.remove(targetDir.split("/", QString::SkipEmptyParts).last()).replace(QRegExp("/+$"), "/");
+        targetDir.remove(targetDir.split("/", Qt::SkipEmptyParts).last()).replace(QRegularExpression("/+$"), "/");
         ui.settingsSavedPath->setText(targetDir);
     }
 

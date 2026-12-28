@@ -1,3 +1,4 @@
+#include <QtCore5Compat/QRegExp>
 /*
     ClipGrab³
     Copyright (C) Philipp Schmieder
