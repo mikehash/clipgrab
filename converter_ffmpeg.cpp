@@ -361,13 +361,35 @@ bool converter_ffmpeg::isAvailable()
         }
     #endif
 
-    testProcess.start(ffmpegPath + " -formats");
-    testProcess.waitForFinished();
-    QString supportedFormats = testProcess.readAllStandardOutput();
+    // Fix: QProcess channel-mode + bounded wait. With the bundled ffmpeg the old
+    // bare waitForFinished() returned before the child flushed the -formats
+    // pipe, so readAllStandardOutput() came back empty and the app blamed an
+    // "outdated" ffmpeg it never actually heard from.
+    testProcess.setProcessChannelMode(QProcess::MergedChannels);
+    testProcess.setRestartMode(QProcess::Restart);
+    testProcess.start(ffmpegPath + " -formats", QProcess::SplitCommand);
+    if (testProcess.waitForStarted(10000))
+        testProcess.waitForFinished(15000);
+    QString supportedFormats = QString::fromLocal8Bit(testProcess.readAllStandardOutput());
+    if (supportedFormats.isEmpty()) {
+        // last resort: ask for -version; every release prints one
+        QProcess vp;
+        vp.setProcessChannelMode(QProcess::MergedChannels);
+        vp.start(ffmpegPath + " -version", QProcess::SplitCommand);
+        if (vp.waitForStarted(10000))
+            vp.waitForFinished(15000);
+        supportedFormats += QString::fromLocal8Bit(vp.readAllStandardOutput());
+        // current ffmpeg prints "HLS muxer" / "hls" in help listings too
+    }
 
     settings.setValue("ffmpegPath", ffmpegPath);
-    settings.setValue("DashSupported", (bool) supportedFormats.contains("hls"));
-    if (settings.value("DashSupported", false) == false)
+    bool dashSupported = supportedFormats.contains("hls", Qt::CaseInsensitive);
+    settings.setValue("DashSupported", dashSupported);
+    if (!dashSupported && supportedFormats.isEmpty())
+    {
+        emit error(tr("Could not read from %1 — check ffmpeg is bundled correctly.").arg(ffmpegPath));
+    }
+    else if (!dashSupported)
     {
         emit error(tr("The installed version of %1 is outdated.\nDownloading 1080p videos from YouTube is not supported.").arg(ffmpegPath));
     }
