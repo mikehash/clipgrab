@@ -366,8 +366,7 @@ bool converter_ffmpeg::isAvailable()
     // pipe, so readAllStandardOutput() came back empty and the app blamed an
     // "outdated" ffmpeg it never actually heard from.
     testProcess.setProcessChannelMode(QProcess::MergedChannels);
-    testProcess.setRestartMode(QProcess::Restart);
-    testProcess.start(ffmpegPath + " -formats", QProcess::SplitCommand);
+    testProcess.start(ffmpegPath, QStringList{ "-formats" });
     if (testProcess.waitForStarted(10000))
         testProcess.waitForFinished(15000);
     QString supportedFormats = QString::fromLocal8Bit(testProcess.readAllStandardOutput());
@@ -375,7 +374,7 @@ bool converter_ffmpeg::isAvailable()
         // last resort: ask for -version; every release prints one
         QProcess vp;
         vp.setProcessChannelMode(QProcess::MergedChannels);
-        vp.start(ffmpegPath + " -version", QProcess::SplitCommand);
+        vp.start(ffmpegPath, QStringList{ "-version" });
         if (vp.waitForStarted(10000))
             vp.waitForFinished(15000);
         supportedFormats += QString::fromLocal8Bit(vp.readAllStandardOutput());
